@@ -1,0 +1,25 @@
+{
+  "name": "fizzbuzz-bun",
+  "version": "1.0.0",
+  "description": "FizzBuzz implementation in Bun with cross-compilation support",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outdir=dist --target=bun",
+    "build:all": "npm run build:macos-arm64 && npm run build:macos-x64 && npm run build:linux-arm64 && npm run build:linux-x64 && npm run build:windows-x64",
+    "build:macos-arm64": "bun build --compile --target=bun-darwin-arm64 src/index.ts --outfile=dist/fizzbuzz-macos-arm64",
+    "build:macos-x64": "bun build --compile --target=bun-darwin-x64 src/index.ts --outfile=dist/fizzbuzz-macos-x64",
+    "build:linux-arm64": "bun build --compile --target=bun-linux-arm64 src/index.ts --outfile=dist/fizzbuzz-linux-arm64",
+    "build:linux-x64": "bun build --compile --target=bun-linux-x64 src/index.ts --outfile=dist/fizzbuzz-linux-x64",
+    "build:windows-x64": "bun build --compile --target=bun-windows-x64 src/index.ts --outfile=dist/fizzbuzz-windows-x64.exe",
+    "clean": "rm -rf dist",
+    "sign:macos": "./scripts/sign-macos.sh",
+    "sign:windows": "powershell -ExecutionPolicy Bypass -File scripts/sign-windows.ps1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
